@@ -442,10 +442,10 @@
   }
   menuToggle.addEventListener('click', function () { toggleMenu(menu.hidden); });
   menu.addEventListener('click', function (e) {
-    var a = e.target.closest('a');
-    if (!a) return;
-    var v = a.getAttribute('data-view-link');
-    if (v) { e.preventDefault(); setView(v); explore.scrollIntoView({ block: 'start' }); }
+    var item = e.target.closest('a, button');
+    if (!item) return;
+    var v = item.getAttribute('data-view-link');
+    if (v) { setView(v); explore.scrollIntoView({ block: 'start' }); }
     toggleMenu(false);
   });
 
@@ -455,6 +455,9 @@
   var searchBox = $('#search');
   var input = $('#search-input');
   var results = $('#search-results');
+  var listbox = $('#search-listbox');
+  var emptyMsg = $('#search-empty-msg');
+  var emptyActions = $('#search-empty-actions');
   var searchToggle = $('#search-toggle');
   var activeIndex = -1;
 
@@ -502,29 +505,38 @@
     return bestD <= Math.max(2, Math.floor(q.length / 3)) ? best : null;
   }
 
+  function optionHtml(m, i) {
+    return '<div role="option" id="search-opt-' + i + '" aria-selected="false" data-circuit="' + m.id + '">' +
+      escapeHtml(m.title) + '<small>' + escapeHtml(m.sub) + '</small></div>';
+  }
+
+  function closeResults() {
+    results.hidden = true;
+    activeIndex = -1;
+    input.setAttribute('aria-expanded', 'false');
+    input.removeAttribute('aria-activedescendant');
+  }
+
   function renderResults() {
     var q = norm(input.value);
     activeIndex = -1;
-    if (!q) { results.hidden = true; input.setAttribute('aria-expanded', 'false'); return; }
+    input.removeAttribute('aria-activedescendant');
+    if (!q) { closeResults(); return; }
 
     var matches = INDEX.filter(function (item) {
       return item.terms.some(function (t) { return t.indexOf(q) !== -1; });
     }).slice(0, 8);
+    var empty = !matches.length;
+    var s = empty ? suggestion(q) : null;
+    var options = empty ? (s ? [s] : []) : matches;
 
-    if (matches.length) {
-      results.innerHTML = matches.map(function (m) {
-        return '<button type="button" role="option" data-circuit="' + m.id + '">' + escapeHtml(m.title) +
-          '<small>' + escapeHtml(m.sub) + '</small></button>';
-      }).join('');
-    } else {
-      var s = suggestion(q);
-      results.innerHTML = '<div class="search-empty">' +
-        '<p>No hemos encontrado ningún circuito, ciudad o país con ese nombre.</p>' +
-        (s ? '<p>¿Quizás buscabas…?</p><button type="button" role="option" data-circuit="' + s.id + '">' +
-          escapeHtml(s.title) + '<small>' + escapeHtml(s.sub) + '</small></button>' : '') +
-        '<div class="search-empty__actions"><button type="button" data-action="calendar">Ver el calendario completo</button>' +
-        '<button type="button" data-action="clear">Borrar búsqueda</button></div></div>';
-    }
+    // Estado E1: búsqueda sin resultados
+    emptyMsg.hidden = !empty;
+    $('#search-suggest-label').hidden = !s;
+    emptyActions.hidden = !empty;
+    listbox.innerHTML = options.map(optionHtml).join('');
+    listbox.hidden = !options.length;
+
     results.hidden = false;
     input.setAttribute('aria-expanded', 'true');
   }
@@ -534,7 +546,7 @@
     if (gp && !isVisible(gp)) setFilter('ambas');
     gp = bestGpAt(cid);
     input.value = '';
-    results.hidden = true;
+    closeResults();
     toggleSearch(false);
     setView('mapa');
     if (gp) openPreview(gp.id, true);
@@ -542,28 +554,31 @@
 
   input.addEventListener('input', renderResults);
   input.addEventListener('keydown', function (e) {
-    var opts = $$('[role="option"]', results);
+    var opts = $$('[role="option"]', listbox);
     if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
-      if (!opts.length) return;
+      if (results.hidden || !opts.length) return;
       e.preventDefault();
       activeIndex = (activeIndex + (e.key === 'ArrowDown' ? 1 : -1) + opts.length) % opts.length;
-      opts.forEach(function (o, i) { o.classList.toggle('is-active', i === activeIndex); });
+      opts.forEach(function (o, i) { o.setAttribute('aria-selected', i === activeIndex); });
+      input.setAttribute('aria-activedescendant', opts[activeIndex].id);
       opts[activeIndex].scrollIntoView({ block: 'nearest' });
     } else if (e.key === 'Enter') {
       e.preventDefault();
       var pick = opts[activeIndex] || opts[0];
-      if (pick) selectCircuit(pick.getAttribute('data-circuit'));
+      if (pick && !results.hidden) selectCircuit(pick.getAttribute('data-circuit'));
     } else if (e.key === 'Escape') {
-      results.hidden = true;
+      closeResults();
     }
   });
   results.addEventListener('click', function (e) {
-    var b = e.target.closest('button');
+    var opt = e.target.closest('[role="option"]');
+    if (opt) { selectCircuit(opt.getAttribute('data-circuit')); return; }
+    var b = e.target.closest('[data-action]');
     if (!b) return;
-    var action = b.getAttribute('data-action');
-    if (action === 'calendar') { input.value = ''; results.hidden = true; toggleSearch(false); setView('calendario'); }
-    else if (action === 'clear') { input.value = ''; results.hidden = true; input.focus(); }
-    else selectCircuit(b.getAttribute('data-circuit'));
+    input.value = '';
+    closeResults();
+    if (b.getAttribute('data-action') === 'calendar') { toggleSearch(false); setView('calendario'); }
+    else input.focus();
   });
 
   function toggleSearch(open) {
@@ -576,7 +591,7 @@
   // Cerrar desplegables al pulsar fuera o con Escape
   document.addEventListener('click', function (e) {
     if (!searchBox.contains(e.target) && e.target !== searchToggle && !searchToggle.contains(e.target)) {
-      results.hidden = true;
+      closeResults();
     }
     if (!menu.hidden && !menu.contains(e.target) && !menuToggle.contains(e.target)) toggleMenu(false);
   });

@@ -7,15 +7,18 @@ HTML, CSS y JavaScript sin librerías ni frameworks, y sin fuentes web, para pun
 ## Estructura
 
 ```
-index.html              Inicio: mapa, vista previa, calendario y secciones de la landing
-css/styles.css          Estilos mobile first (breakpoints en 600px y 900px)
-js/data.js              Datos propios: circuitos y GPs (temporada 2027 de ejemplo)
-js/main.js              Mapa, filtro, zoom, vista previa, calendario y buscador
-img/mapa-mundo.svg      Mapa del mundo generado a partir de Natural Earth (dominio público)
-img/gptracker-logo*.png Logo reducido (versión clara y versión para fondo oscuro)
-img/favicon.svg         Icono de la pestaña
-img/GPTracker_logo.png  Logo original (no se carga en la página)
+index.html                       Inicio: mapa, vista previa, calendario y secciones de la landing.
+                                 El CSS va dentro de <style> en el <head> (mobile first, breakpoints 600px y 900px)
+js/data.js                       Datos propios: circuitos y GPs (temporada 2027 de ejemplo)
+js/main.js                       Mapa, filtro, zoom, vista previa, calendario y buscador
+img/mapa-mundo.svg               Mapa del mundo generado a partir de Natural Earth (dominio público)
+img/gptracker-logo-oscuro-*.webp Logo para fondo oscuro a 166×40 (1x) y 332×80 (2x)
+img/gptracker-logo.png           Logo claro reducido (imagen para compartir en redes, og:image)
+img/favicon.svg                  Icono de la pestaña
+img/GPTracker_logo.png           Logo original (no se carga en la página)
 ```
+
+El CSS está dentro del HTML a propósito: así no hay una petición extra que bloquee el renderizado, como recomienda PageSpeed Insights.
 
 ## Cómo verlo
 
