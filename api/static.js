@@ -26,8 +26,9 @@ const TYPES = {
   '.jpg': 'image/jpeg',
   '.txt': 'text/plain; charset=utf-8'
 };
-// Formatos que ya vienen comprimidos (webp, png, jpg, ico con PNG dentro) no se vuelven a comprimir
-const COMPRESSIBLE = new Set(['.html', '.js', '.css', '.json', '.svg', '.txt']);
+// Formatos que ya vienen comprimidos (webp, png, jpg) no se vuelven a comprimir.
+// .ico va en gzip porque, si no, el CDN de Vercel le aplica Brotli por su cuenta.
+const COMPRESSIBLE = new Set(['.html', '.js', '.css', '.json', '.svg', '.ico', '.txt']);
 const YEAR = 31536000;
 
 // Caché en memoria mientras la instancia de la función siga viva

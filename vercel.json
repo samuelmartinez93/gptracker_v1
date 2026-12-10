@@ -5,6 +5,7 @@
     }
   },
   "rewrites": [
+    { "source": "/", "destination": "/api/static?p=index.html" },
     { "source": "/:path*", "destination": "/api/static?p=:path*" }
   ]
 }
