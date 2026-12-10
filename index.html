@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GPTracker · Circuitos, clima y destinos de F1 y MotoGP</title>
+  <meta name="description" content="GPTracker reúne en un mismo sitio el calendario de Fórmula 1 y MotoGP, el clima del circuito, cómo llegar y la moneda local de cada Gran Premio.">
+  <meta name="theme-color" content="#0d0f13">
+  <meta property="og:title" content="GPTracker · Toda la información de cada Gran Premio en un mismo sitio">
+  <meta property="og:description" content="Calendario de F1 y MotoGP, clima, cómo llegar y moneda local de cada circuito.">
+  <meta property="og:image" content="img/gptracker-logo.png">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="img/mapa-mundo.svg" as="image" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/data.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#explorar">Saltar al mapa</a>
+
+  <!-- Cabecera global (Fase 03 · 3.2) -->
+  <header class="site-header">
+    <div class="header-inner">
+      <button class="icon-btn only-mobile" id="menu-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+
+      <a class="brand" href="./" aria-label="GPTracker, ir a Inicio">
+        <img src="img/gptracker-logo-oscuro.png" alt="GPTracker" width="166" height="40">
+      </a>
+
+      <nav class="view-tabs only-desktop" aria-label="Vista">
+        <button class="view-tab is-active" data-view="mapa" aria-pressed="true">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+          Mapa
+        </button>
+        <button class="view-tab" data-view="calendario" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>
+          Calendario
+        </button>
+      </nav>
+
+      <div class="series-filter only-desktop" role="group" aria-label="Filtrar por competición">
+        <button data-filter="f1" aria-pressed="false">F1</button>
+        <button data-filter="motogp" aria-pressed="false">MotoGP</button>
+        <button data-filter="ambas" aria-pressed="true" class="is-active">Ambas</button>
+      </div>
+
+      <div class="search" id="search">
+        <label class="visually-hidden" for="search-input">Buscar circuito, ciudad o país</label>
+        <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+        <input id="search-input" type="search" placeholder="Buscar circuito, ciudad o país" autocomplete="off" aria-controls="search-results" aria-expanded="false">
+        <div class="search-results" id="search-results" role="listbox" hidden></div>
+      </div>
+
+      <a class="header-link only-desktop" href="#contacto">Contacto</a>
+
+      <button class="icon-btn only-mobile" id="search-toggle" aria-label="Buscar" aria-expanded="false" aria-controls="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+      </button>
+    </div>
+
+    <nav class="mobile-menu" id="mobile-menu" aria-label="Menú principal" hidden>
+      <a href="#explorar" data-view-link="mapa">Mapa</a>
+      <a href="#explorar" data-view-link="calendario">Calendario</a>
+      <a href="#proyecto">El proyecto</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- P01 Inicio · V1 / V2 / V3 -->
+    <section class="explore" id="explorar" aria-labelledby="hero-title">
+      <div class="series-filter series-filter--bar only-mobile" role="group" aria-label="Filtrar por competición">
+        <button data-filter="f1" aria-pressed="false">F1</button>
+        <button data-filter="motogp" aria-pressed="false">MotoGP</button>
+        <button data-filter="ambas" aria-pressed="true" class="is-active">Ambas</button>
+      </div>
+
+      <div class="explore-body">
+        <!-- Vista Mapa -->
+        <div class="view view--map is-active" id="view-mapa">
+          <div class="map-intro">
+            <p class="eyebrow">Fórmula 1 · MotoGP</p>
+            <h1 id="hero-title">Toda la información de cada Gran Premio, <span>en un mismo sitio.</span></h1>
+          </div>
+
+          <div class="map-viewport" id="map-viewport">
+            <div class="map-canvas" id="map-canvas">
+              <img class="map-img" src="img/mapa-mundo.svg" alt="" width="1000" height="394" fetchpriority="high" draggable="false">
+              <div class="map-markers" id="map-markers" role="group" aria-label="Circuitos en el mapa"></div>
+            </div>
+          </div>
+
+          <ul class="map-legend" aria-label="Leyenda">
+            <li><span class="dot dot--f1"></span>F1</li>
+            <li><span class="dot dot--motogp"></span>MotoGP</li>
+            <li><span class="dot dot--ambas"></span>Ambas</li>
+          </ul>
+
+          <button class="next-gp" id="next-gp" type="button">
+            <span class="next-gp__text">
+              <span class="next-gp__label">Próximo GP</span>
+              <strong class="next-gp__name" id="next-gp-name">Cargando…</strong>
+              <span class="next-gp__meta" id="next-gp-meta"></span>
+            </span>
+            <span class="countdown" id="next-gp-count"><b>–</b><small>días</small></span>
+          </button>
+
+          <!-- V2 · Vista previa del GP -->
+          <aside class="preview" id="preview" aria-labelledby="preview-title" hidden>
+            <span class="preview__handle" aria-hidden="true"></span>
+            <button class="icon-btn preview__close" id="preview-close" aria-label="Cerrar vista previa">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+            </button>
+            <h2 class="preview__title" id="preview-title"></h2>
+            <p class="preview__place" id="preview-place"></p>
+            <p class="chips" id="preview-chips"></p>
+            <div class="tiles">
+              <div class="tile">
+                <span class="tile__label">Clima ahora</span>
+                <strong class="tile__value" id="tile-weather">–</strong>
+                <span class="tile__sub" id="tile-weather-sub"></span>
+              </div>
+              <div class="tile">
+                <span class="tile__label" id="tile-count-label">Faltan</span>
+                <strong class="tile__value" id="tile-count">–</strong>
+                <span class="tile__sub" id="tile-count-sub">días</span>
+              </div>
+              <div class="tile">
+                <span class="tile__label">Moneda</span>
+                <strong class="tile__value" id="tile-currency">–</strong>
+                <span class="tile__sub" id="tile-currency-sub"></span>
+              </div>
+            </div>
+            <button class="btn btn--primary btn--block" id="preview-cta" type="button">Ver ficha del GP</button>
+            <div class="preview__more" id="preview-more" hidden>
+              <p class="preview__more-title">Otros GPs en este circuito</p>
+              <ul id="preview-more-list"></ul>
+            </div>
+          </aside>
+
+          <div class="map-zoom" role="group" aria-label="Zoom del mapa">
+            <button class="icon-btn" type="button" data-zoom="1" aria-label="Acercar">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            </button>
+            <button class="icon-btn" type="button" data-zoom="-1" aria-label="Alejar">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- V3 · Calendario -->
+        <div class="view view--calendar" id="view-calendario" hidden>
+          <div class="calendar">
+            <div class="calendar__head">
+              <h2 class="calendar__title">Calendario <span id="calendar-season"></span></h2>
+              <label class="switch">
+                <input type="checkbox" id="hide-past">
+                <span class="switch__track" aria-hidden="true"></span>
+                Ocultar GPs celebrados
+              </label>
+            </div>
+            <p class="calendar__note">Calendario provisional con datos de ejemplo.</p>
+            <div id="calendar-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- El problema / la solución (Brief · Presentación) -->
+    <section class="section" id="proyecto" aria-labelledby="problema-title">
+      <div class="container split">
+        <div>
+          <p class="eyebrow">El problema</p>
+          <h2 id="problema-title" class="section-title">Preparar un Gran Premio no debería significar saltar entre cinco apps.</h2>
+          <p class="lead">Hoy el calendario está en una web, el tiempo en otra, la ruta en Google Maps y el cambio de moneda en el banco. GPTracker lo reúne todo y lo relaciona con cada circuito.</p>
+        </div>
+        <ul class="sources" aria-label="Fuentes que hoy hay que consultar por separado">
+          <li><span>Calendario oficial</span></li>
+          <li><span>Web del tiempo</span></li>
+          <li><span>Google Maps</span></li>
+          <li><span>Conversor de divisas</span></li>
+          <li><span>Web del circuito</span></li>
+          <li class="sources__result"><img src="img/gptracker-logo-oscuro.png" alt="GPTracker" width="166" height="40" loading="lazy"></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Las tres funcionalidades del MVP (Fase 03 · 1.2 / Fase 04 · 01) -->
+    <section class="section section--alt" aria-labelledby="funciones-title">
+      <div class="container">
+        <p class="eyebrow">Qué puedes hacer</p>
+        <h2 id="funciones-title" class="section-title">Tres cosas, bien resueltas.</h2>
+        <div class="features">
+          <article class="feature">
+            <span class="feature__num">01</span>
+            <h3>Explora y elige tu GP</h3>
+            <p>Todos los circuitos de Fórmula 1 y MotoGP en un mapa del mundo y en un calendario. Filtra por competición o busca un circuito, ciudad o país.</p>
+          </article>
+          <article class="feature">
+            <span class="feature__num">02</span>
+            <h3>Clima junto a los horarios</h3>
+            <p>El tiempo actual en el circuito, la previsión del fin de semana y la previsión de cada sesión, en tu hora y en °C o °F.</p>
+          </article>
+          <article class="feature">
+            <span class="feature__num">03</span>
+            <h3>Prepara el viaje</h3>
+            <p>Aeropuerto y ciudad más cercanos, accesos y transporte, ruta en Google Maps, conversor de moneda y datos prácticos del país.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Para quién (Presentación · Fase 03 usuario tipo) -->
+    <section class="section" aria-labelledby="quien-title">
+      <div class="container">
+        <p class="eyebrow">Para quién</p>
+        <h2 id="quien-title" class="section-title">Pensado para quien vive el fin de semana de carrera.</h2>
+        <div class="audience">
+          <article>
+            <h3>Aficionados que viajan</h3>
+            <p>Quien va a ver un Gran Premio en persona y quiere organizarse bien: qué ropa llevar, cómo llegar y qué hay alrededor.</p>
+          </article>
+          <article>
+            <h3>Profesionales del motor</h3>
+            <p>Equipos, trabajadores y empresas que van de circuito en circuito y necesitan clima, horarios y desplazamientos a mano.</p>
+          </article>
+          <article>
+            <h3>Curiosos del destino</h3>
+            <p>Quien quiere conocer el circuito, el clima y la zona antes de ir, o seguir la temporada desde casa.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Futuro (Brief · Fase 03 1.5) -->
+    <section class="section section--alt" aria-labelledby="futuro-title">
+      <div class="container roadmap">
+        <div>
+          <p class="eyebrow">Más adelante</p>
+          <h2 id="futuro-title" class="section-title">Esto solo es la salida.</h2>
+        </div>
+        <ul class="roadmap__list">
+          <li>Circuitos en 3D</li>
+          <li>Recompensas por puntos</li>
+          <li>Alertas de horarios y clima</li>
+          <li>Más competiciones</li>
+          <li>App móvil</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Contacto y sugerencias (P10, versión resumida) -->
+    <section class="section cta" id="contacto" aria-labelledby="contacto-title">
+      <div class="container cta__inner">
+        <h2 id="contacto-title" class="section-title">¿Has ido a un Gran Premio? Tu experiencia es lo que más ayuda.</h2>
+        <p class="lead">GPTracker es un proyecto en desarrollo. Cuéntanos qué echaste en falta o qué dato está mal.</p>
+        <div class="cta__actions">
+          <a class="btn btn--primary" href="contacto.html">Enviar sugerencia</a>
+          <a class="btn btn--ghost" href="contacto.html#apoyar">Apoya el proyecto</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <img src="img/gptracker-logo-oscuro.png" alt="GPTracker" width="166" height="40" loading="lazy">
+      <nav aria-label="Pie de página">
+        <a href="contacto.html">Contacto</a>
+        <a href="contacto.html#apoyar">Donar</a>
+        <a href="legal.html#privacidad">Privacidad</a>
+        <a href="legal.html#cookies">Cookies</a>
+      </nav>
+      <p class="footer-note">Proyecto Intermodular · 2º DAW · Samuel Martínez de Pinel Duce. GPTracker no está afiliado a la Fórmula 1 ni a MotoGP. Mapa: Natural Earth. Clima: Open-Meteo.</p>
+    </div>
+  </footer>
+
+  <!-- Barra inferior móvil Mapa / Calendario (Propuesta C) -->
+  <nav class="tab-bar only-mobile" aria-label="Vista">
+    <button class="tab-bar__item is-active" data-view="mapa" aria-pressed="true">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+      Mapa
+    </button>
+    <button class="tab-bar__item" data-view="calendario" aria-pressed="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>
+      Calendario
+    </button>
+  </nav>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
