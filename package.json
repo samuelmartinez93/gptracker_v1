@@ -1,0 +1,8 @@
+{
+  "name": "gptracker-landing",
+  "private": true,
+  "description": "GPTracker · landing inicial (P01 Inicio)",
+  "scripts": {
+    "test": "node --test tests/static.test.js"
+  }
+}

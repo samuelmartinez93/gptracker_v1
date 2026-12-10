@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /site/
+Disallow: /api/
+
+Sitemap: https://gptrackerv1.vercel.app/sitemap.xml

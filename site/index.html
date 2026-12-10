@@ -3,12 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preload" href="img/mapa-mundo.svg?v=2" as="image" type="image/svg+xml" fetchpriority="high">
   <title>GPTracker · Circuitos, clima y destinos de F1 y MotoGP</title>
   <meta name="description" content="GPTracker reúne en un mismo sitio el calendario de Fórmula 1 y MotoGP, el clima del circuito, cómo llegar y la moneda local de cada Gran Premio.">
   <meta name="theme-color" content="#0d0f13">
   <meta property="og:title" content="GPTracker · Toda la información de cada Gran Premio en un mismo sitio">
   <meta property="og:description" content="Calendario de F1 y MotoGP, clima, cómo llegar y moneda local de cada circuito.">
-  <meta property="og:image" content="img/gptracker-logo.png">
+  <meta name="keywords" content="GPTracker, calendario de Fórmula 1 y MotoGP, clima del circuito, Grandes Premios, cómo llegar al circuito, moneda local">
+  <link rel="canonical" href="https://gptrackerv1.vercel.app/">
+  <link rel="alternate" type="text/markdown" href="index.md">
+  <meta property="og:url" content="https://gptrackerv1.vercel.app/">
+  <meta property="og:site_name" content="GPTracker">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:image" content="https://gptrackerv1.vercel.app/img/gptracker-logo.png">
   <meta property="og:type" content="website">
   <link rel="icon" href="img/favicon.svg?v=1" type="image/svg+xml">
   <!-- CSS incluido en el HTML: evita una petición que bloquea el renderizado -->
@@ -656,7 +663,7 @@ svg[viewBox="0 0 24 24"] {
         </div>
       </div>
 
-      <a class="header-link only-desktop" href="#contacto">Contacto</a>
+      <a class="header-link only-desktop" href="contact.html">Contacto</a>
 
       <button class="icon-btn only-mobile" id="search-toggle" aria-label="Buscar" aria-expanded="false" aria-controls="search">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
@@ -666,8 +673,8 @@ svg[viewBox="0 0 24 24"] {
     <nav class="mobile-menu" id="mobile-menu" aria-label="Menú principal" hidden>
       <button type="button" data-view-link="mapa">Mapa</button>
       <button type="button" data-view-link="calendario">Calendario</button>
-      <a href="#proyecto">El proyecto</a>
-      <a href="#contacto">Contacto</a>
+      <a href="about.html">Sobre el proyecto</a>
+      <a href="contact.html">Contacto</a>
     </nav>
   </header>
 
@@ -690,7 +697,7 @@ svg[viewBox="0 0 24 24"] {
 
           <div class="map-viewport" id="map-viewport">
             <div class="map-canvas" id="map-canvas">
-              <img class="map-img" src="img/mapa-mundo.svg?v=1" alt="" width="1000" height="394" fetchpriority="high" draggable="false">
+              <img class="map-img" src="img/mapa-mundo.svg?v=2" alt="" width="1000" height="394" fetchpriority="high" draggable="false">
               <div class="map-markers" id="map-markers" role="group" aria-label="Circuitos en el mapa"></div>
             </div>
           </div>
@@ -860,8 +867,8 @@ svg[viewBox="0 0 24 24"] {
         <h2 id="contacto-title" class="section-title">¿Has ido a un Gran Premio? Tu experiencia es lo que más ayuda.</h2>
         <p class="lead">GPTracker es un proyecto en desarrollo. Cuéntanos qué echaste en falta o qué dato está mal.</p>
         <div class="cta__actions">
-          <a class="btn btn--primary" href="contacto.html">Enviar sugerencia</a>
-          <a class="btn btn--ghost" href="contacto.html#apoyar">Apoya el proyecto</a>
+          <a class="btn btn--primary" href="contact.html">Enviar sugerencia</a>
+          <a class="btn btn--ghost" href="contact.html#apoyar">Apoya el proyecto</a>
         </div>
       </div>
     </section>
@@ -871,10 +878,11 @@ svg[viewBox="0 0 24 24"] {
     <div class="container footer-inner">
       <img src="img/gptracker-logo-oscuro-166.webp?v=1" srcset="img/gptracker-logo-oscuro-166.webp?v=1 1x, img/gptracker-logo-oscuro-332.webp?v=1 2x" alt="GPTracker" width="166" height="40" loading="lazy">
       <nav aria-label="Pie de página">
-        <a href="#contacto">Contacto</a>
-        <a href="contacto.html#apoyar">Apoya el proyecto</a>
-        <a href="legal.html#privacidad">Privacidad</a>
-        <a href="legal.html#cookies">Cookies</a>
+        <a href="about.html">Sobre el proyecto</a>
+        <a href="contact.html">Contacto</a>
+        <a href="contact.html#apoyar">Apoya el proyecto</a>
+        <a href="privacy.html">Privacidad</a>
+        <a href="privacy.html#cookies">Cookies</a>
       </nav>
       <p class="footer-note">Proyecto Intermodular · 2º DAW · Samuel Martínez de Pinel Duce. GPTracker no está afiliado a la Fórmula 1 ni a MotoGP. Mapa: Natural Earth. Clima: Open-Meteo.</p>
     </div>
@@ -893,5 +901,66 @@ svg[viewBox="0 0 24 24"] {
   </nav>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Datos estructurados (JSON-LD) para buscadores y agentes -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://gptrackerv1.vercel.app/#organization",
+        "name": "GPTracker",
+        "url": "https://gptrackerv1.vercel.app/",
+        "logo": "https://gptrackerv1.vercel.app/img/gptracker-logo.png",
+        "description": "Proyecto que reúne en un mismo sitio el calendario de Fórmula 1 y MotoGP, el clima del circuito, cómo llegar y la moneda local de cada Gran Premio.",
+        "email": "gptracker@testprovisional.com",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Barcelona",
+          "addressCountry": "ES"
+        },
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "contactType": "customer support",
+          "email": "gptracker@testprovisional.com",
+          "availableLanguage": ["es"],
+          "url": "https://gptrackerv1.vercel.app/contact"
+        },
+        "founder": { "@type": "Person", "name": "Samuel Martínez de Pinel Duce" },
+        "knowsAbout": ["Fórmula 1", "MotoGP", "Grandes Premios", "calendario de Fórmula 1 y MotoGP", "clima del circuito"]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://gptrackerv1.vercel.app/#website",
+        "name": "GPTracker",
+        "url": "https://gptrackerv1.vercel.app/",
+        "inLanguage": "es",
+        "publisher": { "@id": "https://gptrackerv1.vercel.app/#organization" }
+      },
+      {
+        "@type": "WebApplication",
+        "@id": "https://gptrackerv1.vercel.app/#app",
+        "name": "GPTracker",
+        "url": "https://gptrackerv1.vercel.app/",
+        "description": "Web app con el calendario de Fórmula 1 y MotoGP sobre un mapa del mundo, el clima del circuito en tiempo real, cómo llegar y la moneda local de cada Gran Premio.",
+        "applicationCategory": "TravelApplication",
+        "operatingSystem": "Web",
+        "browserRequirements": "Requiere JavaScript",
+        "inLanguage": "es",
+        "keywords": "calendario de Fórmula 1 y MotoGP, clima del circuito, Grandes Premios, cómo llegar al circuito, moneda local",
+        "featureList": [
+          "Mapa del mundo con los circuitos de Fórmula 1 y MotoGP",
+          "Calendario de Grandes Premios con filtro por competición",
+          "Clima actual del circuito",
+          "Cuenta atrás para el próximo Gran Premio",
+          "Moneda local de cada destino"
+        ],
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+        "publisher": { "@id": "https://gptrackerv1.vercel.app/#organization" }
+      }
+    ]
+  }
+  </script>
 </body>
 </html>
