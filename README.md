@@ -24,6 +24,14 @@ El CSS está dentro del HTML a propósito: así no hay una petición extra que b
 
 Abre `index.html` en el navegador. Funciona también con doble clic (`file://`), pero para medir con PageSpeed o Lighthouse conviene servirlo, por ejemplo con la extensión Live Server de VS Code.
 
+## Despliegue en Vercel y caché
+
+`vercel.json` hace que el navegador guarde en caché durante un año los archivos de `js/` e `img/` (cabeceras `Cache-Control` y `Expires`). El HTML no se cachea, así que los cambios en `index.html` se ven al momento.
+
+**Importante:** si cambias un archivo de `js/` o `img/`, sube el número de versión donde se enlaza en `index.html` (`main.js?v=1` → `main.js?v=2`). Si no, quien ya haya visitado la web seguirá viendo la versión antigua.
+
+Vercel comprime automáticamente con Brotli (o gzip si el navegador no admite Brotli). Pingdom no reconoce Brotli y puede marcar «Compress components with gzip» aunque todo vaya comprimido.
+
 ## Notas
 
 - **Calendario:** las fechas de 2027 son provisionales, de ejemplo. Se editan en `js/data.js`.
