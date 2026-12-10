@@ -222,6 +222,15 @@ test('el email de contacto es el mismo en todos los archivos', () => {
   assert.deepEqual([...emails], ['gptracker@testprovisional.com']);
 });
 
+test('el mapa y el calendario no bloquean el scroll de la página', () => {
+  // overscroll-behavior: contain impedía bajar a las secciones al deslizar sobre el mapa
+  const css = read('index.html').match(/<style>([\s\S]*?)<\/style>/)[1];
+  for (const sel of ['.map-viewport', '.view--calendar']) {
+    const block = css.match(new RegExp(sel.replace('.', '\\.') + '\\s*\\{([^}]*)\\}'))[1];
+    assert.doesNotMatch(block, /overscroll-behavior\s*:\s*(contain|none)/, sel);
+  }
+});
+
 test('el resumen de index.md coincide con los datos del calendario', () => {
   global.window = {};
   require('../site/js/data.js');

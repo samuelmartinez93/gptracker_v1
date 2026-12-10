@@ -230,7 +230,6 @@ svg[viewBox="0 0 24 24"] {
   position: absolute; inset: 0;
   display: flex;
   overflow: auto;
-  overscroll-behavior: contain;
   scrollbar-width: none;
   container-type: size;
   background:
@@ -398,7 +397,7 @@ svg[viewBox="0 0 24 24"] {
 @keyframes panel-in { from { transform: translateX(40px); opacity: 0; } to { transform: none; opacity: 1; } }
 
 /* ---------- Calendario (V3) ---------- */
-.view--calendar { overflow: auto; overscroll-behavior: contain; }
+.view--calendar { overflow: auto; }
 .calendar { max-width: 760px; margin: 0 auto; padding: 18px 16px 32px; }
 .calendar__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
 .calendar__title { font-size: 1.5rem; font-weight: 900; font-style: italic; text-transform: uppercase; }
