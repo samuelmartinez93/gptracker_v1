@@ -1,24 +1,10 @@
 {
-  "headers": [
-    {
-      "source": "/js/(.*)",
-      "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" },
-        { "key": "Expires", "value": "Thu, 31 Dec 2037 23:59:59 GMT" }
-      ]
-    },
-    {
-      "source": "/img/(.*)",
-      "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" },
-        { "key": "Expires", "value": "Thu, 31 Dec 2037 23:59:59 GMT" }
-      ]
-    },
-    {
-      "source": "/favicon.ico",
-      "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=604800" }
-      ]
+  "functions": {
+    "api/static.js": {
+      "includeFiles": "site/**"
     }
+  },
+  "rewrites": [
+    { "source": "/:path*", "destination": "/api/static?p=:path*" }
   ]
 }
